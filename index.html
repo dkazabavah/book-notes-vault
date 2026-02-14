@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book & Notes Vault</title>
+  <meta name="description" content="A responsive, accessible Book & Notes Vault with regex validation, sorting, search, and localStorage persistence." />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-grid">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">📚</div>
+        <div>
+          <h1 class="site-title">Book & Notes Vault</h1>
+          <p class="muted">Catalog • Notes • Tags • Regex Search</p>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#records">Records</a>
+        <a href="#form">Add</a>
+        <a href="#settings">Settings</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container" role="main">
+    <!-- Global status -->
+    <section class="sr-only" aria-live="polite" aria-atomic="true" id="ariaPolite"></section>
+    <section class="sr-only" aria-live="assertive" aria-atomic="true" id="ariaAssertive"></section>
+
+    <!-- Dashboard -->
+    <section id="dashboard" class="card section" aria-labelledby="dashTitle">
+      <div class="section-head">
+        <h2 id="dashTitle">Dashboard / Stats</h2>
+        <div class="pill" id="targetPill" aria-live="polite"></div>
+      </div>
+
+      <div class="stats-grid" role="group" aria-label="Key statistics">
+        <div class="stat">
+          <div class="stat-label">Total records</div>
+          <div class="stat-value" id="statTotal">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Total pages</div>
+          <div class="stat-value" id="statPages">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Top tag</div>
+          <div class="stat-value" id="statTopTag">—</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Last added</div>
+          <div class="stat-value" id="statLast">—</div>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-head">
+          <h3 class="h3">Last 7 days trend (records added)</h3>
+          <p class="muted small">Simple JS/CSS bar chart</p>
+        </div>
+        <div class="chart" id="trendChart" role="img" aria-label="Bar chart of records added over the last 7 days"></div>
+      </div>
+    </section>
+
+    <!-- Records -->
+    <section id="records" class="card section" aria-labelledby="recordsTitle">
+      <div class="section-head">
+        <h2 id="recordsTitle">Records</h2>
+        <div class="actions-row">
+          <button class="btn" id="btnLoadSeed" type="button">Load seed.json</button>
+          <button class="btn" id="btnClearAll" type="button">Clear all</button>
+        </div>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="Search and sort toolbar">
+        <div class="field">
+          <label for="searchInput">Regex search</label>
+          <input id="searchInput" type="text" placeholder="e.g. \\b(\\w+)\\s+\\1\\b" inputmode="text" />
+          <div class="help" id="searchHelp">Type a regex pattern. Invalid patterns won’t crash — you’ll see an error.</div>
+        </div>
+
+        <div class="field inline">
+          <label for="caseToggle" class="checkbox">
+            <input id="caseToggle" type="checkbox" checked />
+            Case-insensitive (i)
+          </label>
+          <span class="muted small" id="regexStatus" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="field">
+          <label for="sortSelect">Sort by</label>
+          <select id="sortSelect">
+            <option value="dateDesc">Date Added (new → old)</option>
+            <option value="dateAsc">Date Added (old → new)</option>
+            <option value="titleAsc">Title (A → Z)</option>
+            <option value="titleDesc">Title (Z → A)</option>
+            <option value="pagesAsc">Pages (low → high)</option>
+            <option value="pagesDesc">Pages (high → low)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Desktop table -->
+      <div class="table-wrap" aria-label="Records table">
+        <table class="table" id="recordsTable">
+          <caption class="sr-only">Book records</caption>
+          <thead>
+            <tr>
+              <th scope="col">Title</th>
+              <th scope="col">Author</th>
+              <th scope="col">Pages</th>
+              <th scope="col">Tag</th>
+              <th scope="col">Date Added</th>
+              <th scope="col">Updated</th>
+              <th scope="col" class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Mobile cards -->
+      <div class="cards" id="recordsCards" aria-label="Records cards"></div>
+
+      <div class="empty muted" id="emptyState" hidden>
+        No records yet. Add one below 👇
+      </div>
+    </section>
+
+    <!-- Add/Edit Form -->
+    <section id="form" class="card section" aria-labelledby="formTitle">
+      <div class="section-head">
+        <h2 id="formTitle">Add Record</h2>
+        <p class="muted">All fields are validated with regex.</p>
+      </div>
+
+      <form id="addForm" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="titleInput">Title</label>
+            <input id="titleInput" name="title" type="text" placeholder="e.g. Clean Code" autocomplete="off" required />
+            <div class="error" id="errTitle" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="authorInput">Author</label>
+            <input id="authorInput" name="author" type="text" placeholder="e.g. Robert C. Martin" autocomplete="off" required />
+            <div class="error" id="errAuthor" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="pagesInput">Pages</label>
+            <input id="pagesInput" name="pages" type="text" inputmode="decimal" placeholder="e.g. 464" required />
+            <div class="help">Numeric regex: whole numbers (0 allowed). No commas.</div>
+            <div class="error" id="errPages" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="tagInput">Tag</label>
+            <input id="tagInput" name="tag" type="text" placeholder="e.g. Software Engineering" autocomplete="off" required />
+            <div class="help">Letters, spaces, hyphens only.</div>
+            <div class="error" id="errTag" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="dateInput">Date Added</label>
+            <input id="dateInput" name="dateAdded" type="date" required />
+            <div class="error" id="errDate" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="field">
+            <label for="noteInput">Notes (optional)</label>
+            <textarea id="noteInput" name="notes" rows="3" placeholder="Short notes... (no duplicate words like 'very very')"></textarea>
+            <div class="help">Advanced regex check: duplicate consecutive word is not allowed.</div>
+            <div class="error" id="errNotes" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Add</button>
+          <button class="btn ghost" type="button" id="btnResetForm">Reset</button>
+        </div>
+
+        <p class="muted small">
+          © <span id="copyrightName">Kdavid</span>
+        </p>
+      </form>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="card section" aria-labelledby="settingsTitle">
+      <div class="section-head">
+        <h2 id="settingsTitle">Settings</h2>
+        <p class="muted">Targets, units conversion, theme, import/export.</p>
+      </div>
+
+      <div class="settings-grid">
+        <div class="card mini">
+          <h3 class="h3">Targets</h3>
+          <div class="field">
+            <label for="targetInput">Target pages (cap)</label>
+            <input id="targetInput" type="text" inputmode="decimal" placeholder="e.g. 1000" />
+            <div class="help">Shows remaining or overage in ARIA live.</div>
+          </div>
+          <button class="btn" id="btnSaveTarget" type="button">Save target</button>
+        </div>
+
+        <div class="card mini">
+          <h3 class="h3">Units / Conversion</h3>
+          <p class="muted small">Convert pages ↔ chapters (you set pages/chapter).</p>
+          <div class="field">
+            <label for="ppcInput">Pages per chapter</label>
+            <input id="ppcInput" type="text" inputmode="decimal" placeholder="e.g. 20" />
+          </div>
+          <div class="field inline">
+            <label for="convertPages">Pages</label>
+            <input id="convertPages" type="text" inputmode="decimal" placeholder="e.g. 120" />
+            <span class="muted">=</span>
+            <output id="convertChapters" class="output" aria-live="polite">0 chapters</output>
+          </div>
+          <button class="btn" id="btnSavePPC" type="button">Save pages/chapter</button>
+        </div>
+
+        <div class="card mini">
+          <h3 class="h3">Appearance</h3>
+          <label class="checkbox">
+            <input id="themeToggle" type="checkbox" />
+            Dark mode
+          </label>
+        </div>
+
+        <div class="card mini">
+          <h3 class="h3">Import / Export JSON</h3>
+          <div class="row">
+            <button class="btn" id="btnExport" type="button">Export JSON</button>
+            <button class="btn" id="btnCopyExport" type="button">Copy JSON</button>
+          </div>
+
+          <div class="field">
+            <label for="importArea">Import JSON</label>
+            <textarea id="importArea" rows="6" placeholder='Paste JSON array of records here...'></textarea>
+            <div class="error" id="errImport" role="status" aria-live="polite"></div>
+          </div>
+          <button class="btn primary" id="btnImport" type="button">Import</button>
+
+          <details class="details">
+            <summary>Validation rules for import</summary>
+            <ul class="muted small">
+              <li>Must be an array.</li>
+              <li>Each record must have: id, title, author, pages, tag, dateAdded, createdAt, updatedAt.</li>
+              <li>pages must be a number; dates must match YYYY-MM-DD.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="card section" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle">About</h2>
+      <p>
+        This is a responsive, accessible Book & Notes Vault built with vanilla HTML, CSS, and JavaScript.
+        It supports regex validation, regex-powered search with safe compilation, sorting, and persistence.
+      </p>
+      <ul class="about-list">
+        <li>GitHub: <a href="https://github.com/dkazabavah" rel="noopener" target="_blank">dkazabavah</a></li>
+        <li>Email: <a href="mailto:d.kazabavah@alustudent.com">d.kazabavah@alustudent.com</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-grid">
+      <p class="muted small">© Kdavid</p>
+      <p class="muted small">Built with vanilla HTML/CSS/JS</p>
+    </div>
+  </footer>
+
+  <script type="module" src="scripts/app.js"></script>
+</body>
+</html>

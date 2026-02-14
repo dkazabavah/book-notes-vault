@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tests - Book & Notes Vault</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <main class="container section" role="main">
+    <h1>Mini Tests</h1>
+    <p class="muted">Open DevTools Console to see results.</p>
+    <pre id="out" class="section" style="white-space:pre-wrap;"></pre>
+  </main>
+
+  <script type="module">
+    import { RE, validateRecordInput } from "./scripts/validators.js";
+    import { compileRegex } from "./scripts/search.js";
+
+    const out = document.getElementById("out");
+    const log = (s) => { out.textContent += s + "\n"; console.log(s); };
+
+    function assert(name, cond) {
+      log(`${cond ? "✅" : "❌"} ${name}`);
+      if (!cond) throw new Error("Test failed: " + name);
+    }
+
+    // Regex validations
+    assert("Title trims ok", RE.title.test("Clean Code"));
+    assert("Title rejects trailing space", !RE.title.test("Clean Code "));
+    assert("Author letters/spaces ok", RE.tagAuthor.test("Robert C Martin"));
+    assert("Author rejects digits", !RE.tagAuthor.test("Robert 2"));
+    assert("Number ok", RE.number.test("120"));
+    assert("Number rejects commas", !RE.number.test("1,200"));
+    assert("Date ok", RE.date.test("2025-09-29"));
+    assert("Date rejects 2025-13-01", !RE.date.test("2025-13-01"));
+    assert("Advanced dup-word catches 'very very'", RE.dupWord.test("very very"));
+
+    const errors = validateRecordInput({
+      title: "  bad",
+      author: "John2",
+      pages: "12,0",
+      tag: "Good Tag",
+      dateAdded: "2025-99-99",
+      notes: "ok"
+    });
+    assert("ValidateRecordInput returns multiple errors", Object.keys(errors).length >= 4);
+
+    // Safe regex compiler
+    assert("compileRegex valid", compileRegex("\\\\b(\\\\w+)\\\\s+\\\\1\\\\b", "i") instanceof RegExp);
+    assert("compileRegex invalid returns null", compileRegex("(", "i") === null);
+
+    log("\nAll tests passed.");
+  </script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "rec_0001",
+    "title": "Clean Code",
+    "author": "Robert C Martin",
+    "pages": 464,
+    "tag": "Software Engineering",
+    "dateAdded": "2025-09-25",
+    "notes": "Focus on readability and naming.",
+    "createdAt": "2025-09-25T09:00:00.000Z",
+    "updatedAt": "2025-09-25T09:00:00.000Z"
+  },
+  {
+    "id": "rec_0002",
+    "title": "Deep Work",
+    "author": "Cal Newport",
+    "pages": 304,
+    "tag": "Productivity",
+    "dateAdded": "2025-09-23",
+    "notes": "Schedule deep sessions.",
+    "createdAt": "2025-09-23T10:00:00.000Z",
+    "updatedAt": "2025-09-23T10:00:00.000Z"
+  },
+  {
+    "id": "rec_0003",
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt",
+    "pages": 352,
+    "tag": "Software Engineering",
+    "dateAdded": "2025-09-20",
+    "notes": "Make small safe changes.",
+    "createdAt": "2025-09-20T12:20:00.000Z",
+    "updatedAt": "2025-09-20T12:20:00.000Z"
+  },
+  {
+    "id": "rec_0004",
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "pages": 320,
+    "tag": "Habits",
+    "dateAdded": "2025-09-28",
+    "notes": "1 percent improvements daily.",
+    "createdAt": "2025-09-28T07:10:00.000Z",
+    "updatedAt": "2025-09-28T07:10:00.000Z"
+  },
+  {
+    "id": "rec_0005",
+    "title": "Eloquent JavaScript",
+    "author": "Marijn Haverbeke",
+    "pages": 472,
+    "tag": "JavaScript",
+    "dateAdded": "2025-09-29",
+    "notes": "Practice exercises regularly.",
+    "createdAt": "2025-09-29T08:00:00.000Z",
+    "updatedAt": "2025-09-29T08:00:00.000Z"
+  },
+  {
+    "id": "rec_0006",
+    "title": "Introduction to Algorithms",
+    "author": "Thomas Cormen",
+    "pages": 1312,
+    "tag": "Algorithms",
+    "dateAdded": "2025-09-01",
+    "notes": "Start with asymptotic analysis.",
+    "createdAt": "2025-09-01T11:45:00.000Z",
+    "updatedAt": "2025-09-01T11:45:00.000Z"
+  },
+  {
+    "id": "rec_0007",
+    "title": "Design Patterns",
+    "author": "Erich Gamma",
+    "pages": 395,
+    "tag": "Architecture",
+    "dateAdded": "2025-08-15",
+    "notes": "Use patterns when needed.",
+    "createdAt": "2025-08-15T15:30:00.000Z",
+    "updatedAt": "2025-08-15T15:30:00.000Z"
+  },
+  {
+    "id": "rec_0008",
+    "title": "Data Science from Scratch",
+    "author": "Joel Grus",
+    "pages": 406,
+    "tag": "Data Science",
+    "dateAdded": "2025-09-10",
+    "notes": "Build intuition with examples.",
+    "createdAt": "2025-09-10T06:55:00.000Z",
+    "updatedAt": "2025-09-10T06:55:00.000Z"
+  },
+  {
+    "id": "rec_0009",
+    "title": "Think Like a Programmer",
+    "author": "V Anton Spraul",
+    "pages": 256,
+    "tag": "Problem Solving",
+    "dateAdded": "2025-09-12",
+    "notes": "Break problems into steps.",
+    "createdAt": "2025-09-12T13:05:00.000Z",
+    "updatedAt": "2025-09-12T13:05:00.000Z"
+  },
+  {
+    "id": "rec_0010",
+    "title": "Effective Communication",
+    "author": "Dale Carnegie",
+    "pages": 288,
+    "tag": "Communication",
+    "dateAdded": "2025-09-05",
+    "notes": "Listen actively.",
+    "createdAt": "2025-09-05T09:25:00.000Z",
+    "updatedAt": "2025-09-05T09:25:00.000Z"
+  }
+]
